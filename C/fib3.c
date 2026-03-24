@@ -26,7 +26,6 @@ Matrix power(Matrix base, int n) {
         return multiply(multiply(half, half), base);
 }
 
-// Fibonacci
 long long fibonacci(int n) {
     if (n == 0) return 0;
 
