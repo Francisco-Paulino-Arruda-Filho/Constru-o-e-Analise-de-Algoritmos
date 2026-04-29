@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Lista de Exercícios - Análise de Algoritmos</title>
+
+        <!-- MathJax -->
+        <script>
+            window.MathJax = {
+                tex: {
+                    inlineMath: [['$', '$'], ['\\(', '\\)']]
+                }
+            };
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 40px;
+                line-height: 1.6;
+            }
+            h1, h2, h3 {
+                color: #333;
+            }
+            pre {
+                background: #f4f4f4;
+                padding: 15px;
+                border-radius: 8px;
+                overflow-x: auto;
+            }
+        </style>
+    </head>
+    <body>
+
+        <h1>Lista de Exercícios</h1>
+
+        <h2>Questão 01</h2>
+
+        <p>Dado $g(n) = 1 + c + c^2 + \ldots + c^n$.</p>
+
+        <p>Fórmula da PG:</p>
+
+        $$
+        S_n = \frac{a_1(r^n - 1)}{r - 1}
+        $$
+
+        <h3>a) $\Theta(1)$, se $c < 1$</h3>
+
+        $$
+        c_1 \leq \frac{c^{n+1} - 1}{c - 1} \leq c_2
+        $$
+
+        $$
+        c_1 \leq \frac{1}{1 - c} \leq c_2
+        $$
+
+        <h3>b) $\Theta(n)$, se $c = 1$</h3>
+
+        $$
+        c_1 \cdot n \leq n + 1 \leq c_2 \cdot n
+        $$
+
+        <h3>c) $\Theta(c^n)$, se $c > 1$</h3>
+
+        $$
+        c_1 c^n \leq \frac{c^{n+1}}{c - 1} \leq c_2 c^n
+        $$
+
+        ---
+
+        <h2>Questão 02</h2>
+
+        <h3>Provar que $F_n \geq 2^{0{,}5n}$ para $n \geq 6$</h3>
+
+        <p><strong>Base:</strong></p>
+
+        $$
+        F_6 = 8 \geq 2^3
+        $$
+
+        <p><strong>Passo indutivo:</strong></p>
+
+        $$
+        F_{n+1} = F_n + F_{n-1}
+        $$
+
+        $$
+        F_{n+1} \geq 2^{0{,}5n} + 2^{0{,}5(n-1)}
+        $$
+
+        $$
+        F_{n+1} \geq 2^{0{,}5n}\left(1 + \frac{1}{\sqrt{2}}\right)
+        $$
+
+        $$
+        F_{n+1} \geq 2^{0{,}5(n+1)}
+        $$
+
+        ---
+
+        <h3>Constante $c$</h3>
+
+        $$
+        \varphi = \frac{1 + \sqrt{5}}{2}
+        $$
+
+        $$
+        F_n \approx \varphi^n
+        $$
+
+        $$
+        \varphi^n \geq k \cdot 2^{cn}
+        $$
+
+        Aplicando log:
+
+        $$
+        n \log_2 \varphi \geq \log_2 k + cn
+        $$
+
+        $$
+        c \leq \log_2 \varphi
+        $$
+
+        $$
+        c \approx 0{,}7
+        $$
+
+        ---
+
+        <h2>Questão 03</h2>
+
+        <h3>Merge e MergeSort</h3>
+
+        <pre>
+        Merge(X[1..m], Y[1..n])
+            se m == 0
+                retorne Y
+            se n == 0
+                retorne X
+            senão
+                se X[1] ≤ Y[1]
+                    retorne X[1] + Merge(X[2..m], Y[1..n])
+                senão
+                    retorne Y[1] + Merge(X[1..m], Y[2..n])
+
+        MergeSort(X[1..n])
+            se n > 1
+                meio ← ⌊n/2⌋
+                esquerda ← MergeSort(X[1..meio])
+                direita ← MergeSort(X[meio+1..n])
+                retorne Merge(esquerda, direita)
+            senão
+                retorne X
+        </pre>
+
+        ---
+
+        <h2>Questão 06 — Elemento Majoritário</h2>
+
+        <pre>
+        EncontrarCandidato(A, n)
+            candidato ← NIL
+            contador ← 0
+
+            para i ← 1 até n faça
+                se contador = 0 então
+                    candidato ← A[i]
+                    contador ← 1
+                senão se A[i] = candidato então
+                    contador ← contador + 1
+                senão
+                    contador ← contador - 1
+                fim-se
+
+            retorne candidato
+        </pre>
+
+    </body>
+</html>
