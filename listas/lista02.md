@@ -28,7 +28,7 @@ $$
 \sum_{i=1}^{n} p_i \cdot \ell_i
 $$
 
-Substituindo \( \ell_i \):
+Substituindo $ \ell_i $:
 
 $$
 \sum_{i=1}^{n} p_i \cdot \log_2 \left(\frac{1}{p_i}\right)
@@ -42,29 +42,53 @@ $$
 
 ---
 
-### Máximo da entropia
+## b)
 
-A entropia é máxima quando todas as probabilidades são iguais:
+### Maximizando a Entropia
 
-$$
-p_i = \frac{1}{n}
-$$
+O problema pede para qual distribuição com $n$ resultados a entropia
 
-Substituindo:
+$$H = \sum_{i=1}^{n} p_i \log_2 \frac{1}{p_i}$$
 
-$$
-H = \sum_{i=1}^{n} \frac{1}{n} \log_2(n)
-$$
-
-Como há \( n \) termos:
-
-$$
-H = \log_2(n)
-$$
+é **máxima**.
 
 ---
 
-## b)
+Usando Multiplicadores de Lagrange
+
+Queremos maximizar $H(p_1, \ldots, p_n)$ sujeito à restrição:
+
+$$\sum_{i=1}^{n} p_i = 1$$
+
+Monte o Lagrangiano:
+
+$$\mathcal{L} = -\sum_{i=1}^{n} p_i \log_2 p_i - \lambda\left(\sum_{i=1}^{n} p_i - 1\right)$$
+
+Derivando em relação a $p_j$ e igualando a zero:
+
+$$\frac{\partial \mathcal{L}}{\partial p_j} = -\log_2 p_j - \frac{1}{\ln 2} - \lambda = 0$$
+
+Isso dá:
+
+$$\log_2 p_j = -\frac{1}{\ln 2} - \lambda = \text{constante}$$
+
+Portanto, **todos os $p_j$ são iguais** entre si.
+
+---
+
+Conclusão
+
+Como $\sum p_i = 1$ e todos são iguais:
+
+$$\boxed{p_i = \frac{1}{n} \quad \text{para todo } i}$$
+
+A entropia máxima é:
+
+$$H_{\max} = \sum_{i=1}^{n} \frac{1}{n} \log_2 n = \log_2 n$$
+
+---
+
+### Mínimo de entropia
 
 A entropia é mínima quando um evento tem probabilidade 1 e os outros 0:
 
@@ -92,6 +116,10 @@ $$
 # QUESTÃO 02
 
 ```pseudo
+MakeSet(x):
+    pai[x] <- x
+    rank[x] <- 0
+
 Find(x):
     se pai[x] != x então
         pai[x] <- Find(pai[x])   
@@ -111,20 +139,27 @@ Union(x, y):
         pai[ry] <- rx
         rank[rx] <- rank[rx] + 1
 
-Feedback_Minimo(G = (V, E), w):
+FeedbackMinimo(V, E):
 
-    ordene as arestas E em ordem DECRESCENTE de peso
+    para cada v em V faça
+        MakeSet(v)
+
+    ordenar E em ordem DECRESCENTE de peso
 
     T <- Vazio   
 
-    para cada aresta (u, v) em E:
-        se Find(u) != Find(v):
-            adicione (u, v) em T
+    para cada (u, v, w) em E faça
+        se Find(u) != Find(v) então
+            T <- T + {(u, v, w)}
             Union(u, v)
 
-    E' <- E \ T
+    E' <- Vazio
 
-    retorne E
+    para cada aresta e em E faça
+        se e não pertence a T então
+            E' <- E' + {e}
+
+    retorne E'
 ```
 
 # QUESTÃO 03
@@ -282,7 +317,7 @@ MST_com_folhas(G = (V, E), w, U):
                 menor_peso <- w(u, v)
                 melhor_aresta <- (u, v)
 
-        T <- T ∪ {melhor_aresta}
+        T <- T + {melhor_aresta}
 
     retorne T
 ```
@@ -331,7 +366,7 @@ VerificaRestricoes(n, igualdades, desigualdades):
 # Questão 06 — 
 
 ```pseudo
-Algoritmo OrdemOtimaClientes(t[1..n]):
+OrdemOtimaClientes(t[1..n]):
 
     criar vetor ordem[1..n]
 
